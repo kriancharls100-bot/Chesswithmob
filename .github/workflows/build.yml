@@ -5,6 +5,7 @@ on:
     paths:
       - 'chesswithmob-final.zip'
       - 'chesswithmob-final (1).zip'
+      - 'patches/**'
       - '.github/workflows/build.yml'
 jobs:
   build:
@@ -20,6 +21,8 @@ jobs:
           gradle-version: '8.10.2'
       - name: Extract updated source
         run: unzip -q 'chesswithmob-final (1).zip'
+      - name: Apply Minecraft 1.21.1 compatibility fixes
+        run: cp patches/GiftGiver.java cwm/src/main/java/com/chesswithmob/interaction/GiftGiver.java
       - name: Build mod
         working-directory: cwm
         run: gradle build engineTest --no-daemon
