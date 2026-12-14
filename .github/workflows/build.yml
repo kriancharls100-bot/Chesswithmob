@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - 'chesswithmob-final.zip'
+      - 'chesswithmob-final (1).zip'
       - '.github/workflows/build.yml'
 jobs:
   build:
@@ -17,8 +18,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.10.2'
-      - name: Extract source
-        run: unzip -q chesswithmob-final.zip
+      - name: Extract updated source
+        run: unzip -q 'chesswithmob-final (1).zip'
       - name: Build mod
         working-directory: cwm
         run: gradle build engineTest --no-daemon
